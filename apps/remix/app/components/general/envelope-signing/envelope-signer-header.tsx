@@ -40,11 +40,9 @@ export const EnvelopeSignerHeader = () => {
                 className="h-6 w-auto"
               />
             ) : (
-              <>
-                {/* Naseh brand — navy logo on light theme, white logo on dark. */}
-                <img src="/naseh-light.png" alt="Naseh" className="h-6 w-auto dark:hidden" />
-                <img src="/naseh-dark.png" alt="Naseh" className="hidden h-6 w-auto dark:block" />
-              </>
+              /* Naseh brand — white logo (dark variant) in both themes; the header bar
+                 reads as dark, so the navy variant would have poor contrast. */
+              <img src="/naseh-dark.png" alt="Naseh" className="h-6 w-auto" />
             )}
           </Link>
         )}

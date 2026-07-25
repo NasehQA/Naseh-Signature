@@ -1,8 +1,7 @@
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 
 export const appMetaTags = (title?: string) => {
-  const description =
-    'Securely review and sign your document with Naseh — compliance, simplified.';
+  const description = 'Securely review and sign your document with Naseh.';
 
   const ogImage = `${NEXT_PUBLIC_WEBAPP_URL()}/og-image.png`;
 

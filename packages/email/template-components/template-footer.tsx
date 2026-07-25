@@ -26,7 +26,7 @@ export const TemplateFooter = ({ isDocument = true }: TemplateFooterProps) => {
 
       {/* Documenso attribution — kept verbatim + legible (AGPL). */}
       {isDocument && !branding.brandingHidePoweredBy && (
-        <Text className="my-3 text-center text-xs text-slate-400">
+        <Text className="my-2 text-center text-[11px] leading-4 text-slate-400">
           <Trans>
             This document was sent using{' '}
             <Link className="text-[#7AC455]" href="https://documen.so/mail-footer">
