@@ -42,12 +42,6 @@ export const DocumentInviteEmailTemplate = ({
 
   let previewText = msg`${inviterName} has invited you to ${action} ${documentName}`;
 
-  if (organisationType === OrganisationType.ORGANISATION) {
-    previewText = includeSenderDetails
-      ? msg`${inviterName} on behalf of "${teamName}" has invited you to ${action} ${documentName}`
-      : msg`${teamName} has invited you to ${action} ${documentName}`;
-  }
-
   if (selfSigner) {
     previewText = msg`Please ${action} your document ${documentName}`;
   }

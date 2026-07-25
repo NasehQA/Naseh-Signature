@@ -117,20 +117,13 @@ export const run = async ({
     ._(RECIPIENT_ROLES_DESCRIPTION[recipient.role].actionVerb)
     .toLowerCase();
 
-  let emailMessage = customEmail?.message || '';
   let emailSubject = i18n._(msg`Please ${recipientActionVerb} this document`);
 
   if (selfSigner) {
-    emailMessage = i18n._(
-      msg`You have initiated the document ${`"${envelope.title}"`} that requires you to ${recipientActionVerb} it.`,
-    );
     emailSubject = i18n._(msg`Please ${recipientActionVerb} your document`);
   }
 
   if (isDirectTemplate) {
-    emailMessage = i18n._(
-      msg`A document was created by your direct template that requires you to ${recipientActionVerb} it.`,
-    );
     emailSubject = i18n._(
       msg`Please ${recipientActionVerb} this document created by your direct template`,
     );
@@ -138,17 +131,6 @@ export const run = async ({
 
   if (organisationType === OrganisationType.ORGANISATION) {
     emailSubject = i18n._(msg`${team.name} invited you to ${recipientActionVerb} a document`);
-    emailMessage = customEmail?.message ?? '';
-
-    if (!emailMessage) {
-      const inviterName = user.name || '';
-
-      emailMessage = i18n._(
-        settings.includeSenderDetails
-          ? msg`${inviterName} on behalf of "${team.name}" has invited you to ${recipientActionVerb} the document "${envelope.title}".`
-          : msg`${team.name} has invited you to ${recipientActionVerb} the document "${envelope.title}".`,
-      );
-    }
   }
 
   const customEmailTemplate = {
@@ -165,6 +147,11 @@ export const run = async ({
   // the personal email so it isn't shown next to a company name.
   const companyName = envelope.documentMeta?.companyName || undefined;
 
+  // Only show a body block when the sender actually wrote a custom message.
+  // The auto-generated "X has invited you to sign …" default just duplicates
+  // the heading, so it's omitted.
+  const senderMessage = customEmail?.message || '';
+
   const template = createElement(DocumentInviteEmailTemplate, {
     documentName: envelope.title,
     inviterName: companyName || user.name || undefined,
@@ -175,7 +162,9 @@ export const run = async ({
         : user.email,
     assetBaseUrl,
     signDocumentLink,
-    customBody: renderCustomEmailTemplate(emailMessage, customEmailTemplate),
+    customBody: senderMessage
+      ? renderCustomEmailTemplate(senderMessage, customEmailTemplate)
+      : undefined,
     role: recipient.role,
     selfSigner,
     organisationType,

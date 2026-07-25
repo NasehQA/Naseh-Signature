@@ -1,7 +1,7 @@
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 import { OrganisationType, RecipientRole } from '@prisma/client';
-import { P, match } from 'ts-pattern';
+import { match } from 'ts-pattern';
 
 import { RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
 
@@ -26,9 +26,6 @@ export const TemplateDocumentInvite = ({
   signDocumentLink,
   role,
   selfSigner,
-  teamName,
-  includeSenderDetails,
-  organisationType,
 }: TemplateDocumentInviteProps) => {
   const { _ } = useLingui();
 
@@ -38,30 +35,10 @@ export const TemplateDocumentInvite = ({
     <>
       <Section className="mt-2">
         <Text className="mx-auto mb-0 max-w-[80%] text-center text-lg font-semibold text-[#001639]">
-          {match({ selfSigner, organisationType, includeSenderDetails, teamName })
+          {match({ selfSigner })
             .with({ selfSigner: true }, () => (
               <Trans>
                 Please {_(actionVerb).toLowerCase()} your document
-                <br />"{documentName}"
-              </Trans>
-            ))
-            .with(
-              {
-                organisationType: OrganisationType.ORGANISATION,
-                includeSenderDetails: true,
-                teamName: P.string,
-              },
-              () => (
-                <Trans>
-                  {inviterName} on behalf of "{teamName}" has invited you to{' '}
-                  {_(actionVerb).toLowerCase()}
-                  <br />"{documentName}"
-                </Trans>
-              ),
-            )
-            .with({ organisationType: OrganisationType.ORGANISATION, teamName: P.string }, () => (
-              <Trans>
-                {teamName} has invited you to {_(actionVerb).toLowerCase()}
                 <br />"{documentName}"
               </Trans>
             ))
