@@ -22,7 +22,7 @@ import { useRequiredEnvelopeSigningContext } from '../document-signing/envelope-
 import { EnvelopeSignerCompleteDialog } from './envelope-signing-complete-dialog';
 
 export const EnvelopeSignerHeader = () => {
-  const { envelopeData, envelope, recipientFieldsRemaining, recipient } =
+  const { envelope, recipientFieldsRemaining, recipient } =
     useRequiredEnvelopeSigningContext();
 
   const isEmbedSigning = useEmbedSigningContext() !== null;
@@ -33,17 +33,10 @@ export const EnvelopeSignerHeader = () => {
       <div className="flex min-w-0 flex-1 items-center space-x-2 md:w-auto md:flex-none">
         {!isEmbedSigning && (
           <Link to="/" className="flex-shrink-0">
-            {envelopeData.settings.brandingEnabled && envelopeData.settings.brandingLogo ? (
-              <img
-                src={`/api/branding/logo/team/${envelope.teamId}`}
-                alt={`${envelope.team.name}'s Logo`}
-                className="h-6 w-auto"
-              />
-            ) : (
-              /* Naseh brand — white logo (dark variant) in both themes; the header bar
-                 reads as dark, so the navy variant would have poor contrast. */
-              <img src="/naseh-dark.png" alt="Naseh" className="h-6 w-auto" />
-            )}
+            {/* Always the Naseh brand (white logo) on the signing header — the per-team
+                branding logo is intentionally ignored here so the signing surface stays
+                Naseh-branded. Per-company logos still show in the signing EMAIL. */}
+            <img src="/naseh-dark.png" alt="Naseh" className="h-6 w-auto" />
           </Link>
         )}
 
