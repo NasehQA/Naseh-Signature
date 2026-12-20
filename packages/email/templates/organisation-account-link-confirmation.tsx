@@ -32,7 +32,7 @@ export const OrganisationAccountLinkConfirmationTemplate = ({
       : msg`A request has been made to link your Arkani Sign account`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <ArkaniHeading>
         {type === 'create' ? (
           <Trans>Account creation request</Trans>

@@ -14,7 +14,7 @@ export const ConfirmEmailTemplate = ({
   const previewText = msg`Please confirm your email address`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <TemplateConfirmationEmail confirmationLink={confirmationLink} assetBaseUrl={assetBaseUrl} />
     </ArkaniEmailLayout>
   );

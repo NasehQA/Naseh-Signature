@@ -25,7 +25,7 @@ export const OrganisationJoinEmailTemplate = ({
   const previewText = msg`A member has joined your organisation on Arkani Sign`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <ArkaniHeading>
         <Trans>A new member has joined your organisation {organisationName}</Trans>
       </ArkaniHeading>

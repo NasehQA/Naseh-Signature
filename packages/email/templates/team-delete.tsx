@@ -26,7 +26,7 @@ export const TeamDeleteEmailTemplate = ({
   const description = msg`The following team has been deleted. You will no longer be able to access this team and its documents`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <ArkaniHeading>{_(title)}</ArkaniHeading>
 
       <ArkaniText>{_(description)}</ArkaniText>

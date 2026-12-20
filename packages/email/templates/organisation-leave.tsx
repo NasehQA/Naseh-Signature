@@ -25,7 +25,7 @@ export const OrganisationLeaveEmailTemplate = ({
   const previewText = msg`A member has left your organisation on Arkani Sign`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <ArkaniHeading>
         <Trans>A member has left your organisation {organisationName}</Trans>
       </ArkaniHeading>
