@@ -1,7 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 
-import { Section, Text } from '../components';
-import { TemplateDocumentImage } from './template-document-image';
+import { ArkaniHeading, ArkaniQuote, ArkaniText } from './arkani/arkani-blocks';
 
 export interface TemplateDocumentDeleteProps {
   reason: string;
@@ -9,39 +8,29 @@ export interface TemplateDocumentDeleteProps {
   assetBaseUrl: string;
 }
 
-export const TemplateDocumentDelete = ({
-  reason,
-  documentName,
-  assetBaseUrl,
-}: TemplateDocumentDeleteProps) => {
+export const TemplateDocumentDelete = ({ reason, documentName }: TemplateDocumentDeleteProps) => {
   return (
     <>
-      <TemplateDocumentImage className="mt-6" assetBaseUrl={assetBaseUrl} />
+      <ArkaniHeading>
+        <Trans>Your document has been deleted by an admin!</Trans>
+      </ArkaniHeading>
 
-      <Section>
-        <Text className="text-primary mb-0 mt-6 text-left text-lg font-semibold">
-          <Trans>Your document has been deleted by an admin!</Trans>
-        </Text>
+      <ArkaniText>
+        <Trans>"{documentName}" has been deleted by an admin.</Trans>
+      </ArkaniText>
 
-        <Text className="mx-auto mb-6 mt-1 text-left text-base text-slate-400">
-          <Trans>"{documentName}" has been deleted by an admin.</Trans>
-        </Text>
+      <ArkaniText>
+        <Trans>
+          This document can not be recovered, if you would like to dispute the reason for future
+          documents please contact support.
+        </Trans>
+      </ArkaniText>
 
-        <Text className="mx-auto mb-6 mt-1 text-left text-base text-slate-400">
-          <Trans>
-            This document can not be recovered, if you would like to dispute the reason for future
-            documents please contact support.
-          </Trans>
-        </Text>
+      <ArkaniText>
+        <Trans>The reason provided for deletion is the following:</Trans>
+      </ArkaniText>
 
-        <Text className="mx-auto mt-1 text-left text-base text-slate-400">
-          <Trans>The reason provided for deletion is the following:</Trans>
-        </Text>
-
-        <Text className="mx-auto mb-6 mt-1 text-left text-base italic text-slate-400">
-          {reason}
-        </Text>
-      </Section>
+      <ArkaniQuote>{reason}</ArkaniQuote>
     </>
   );
 };

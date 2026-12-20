@@ -1,7 +1,6 @@
 import { Trans } from '@lingui/react/macro';
 
-import { Section, Text } from '../components';
-import { TemplateDocumentImage } from './template-document-image';
+import { ArkaniCard, ArkaniHeading, ArkaniQuote, ArkaniText } from './arkani/arkani-blocks';
 
 export interface TemplateDocumentCancelProps {
   inviterName: string;
@@ -14,35 +13,26 @@ export interface TemplateDocumentCancelProps {
 export const TemplateDocumentCancel = ({
   inviterName,
   documentName,
-  assetBaseUrl,
   cancellationReason,
 }: TemplateDocumentCancelProps) => {
   return (
     <>
-      <TemplateDocumentImage className="mt-6" assetBaseUrl={assetBaseUrl} />
+      <ArkaniHeading>
+        <Trans>{inviterName} has cancelled the document</Trans>
+      </ArkaniHeading>
 
-      <Section>
-        <Text className="text-primary mx-auto mb-0 max-w-[80%] text-center text-lg font-semibold">
-          <Trans>
-            {inviterName} has cancelled the document
-            <br />"{documentName}"
-          </Trans>
-        </Text>
+      <ArkaniCard>{documentName}</ArkaniCard>
 
-        <Text className="my-1 text-center text-base text-slate-400">
-          <Trans>All signatures have been voided.</Trans>
-        </Text>
+      <ArkaniText>
+        <Trans>All signatures have been voided.</Trans>{' '}
+        <Trans>You don't need to sign it anymore.</Trans>
+      </ArkaniText>
 
-        <Text className="my-1 text-center text-base text-slate-400">
-          <Trans>You don't need to sign it anymore.</Trans>
-        </Text>
-
-        {cancellationReason && (
-          <Text className="mt-4 text-center text-base">
-            <Trans>Reason for cancellation: {cancellationReason}</Trans>
-          </Text>
-        )}
-      </Section>
+      {cancellationReason && (
+        <ArkaniQuote>
+          <Trans>Reason for cancellation: {cancellationReason}</Trans>
+        </ArkaniQuote>
+      )}
     </>
   );
 };
