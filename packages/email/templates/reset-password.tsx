@@ -20,7 +20,7 @@ export const ResetPasswordTemplate = ({
   const previewText = msg`Password Reset Successful`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <TemplateResetPassword
         userName={userName}
         userEmail={userEmail}

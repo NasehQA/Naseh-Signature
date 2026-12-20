@@ -34,7 +34,6 @@ export const BulkSendCompleteEmail = ({
     <ArkaniEmailLayout
       preview={_(msg`Bulk send operation complete for template "${templateName}"`)}
       assetBaseUrl={assetBaseUrl}
-      isDocument={false}
     >
       <ArkaniHeading>
         <Trans>Bulk send operation complete</Trans>

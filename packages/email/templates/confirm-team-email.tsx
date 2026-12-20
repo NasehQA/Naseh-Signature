@@ -36,7 +36,7 @@ export const ConfirmTeamEmailTemplate = ({
   const previewText = msg`Accept team email request for ${teamName} on Arkani Sign`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <ArkaniHeading>
         <Trans>Verify your team email address</Trans>
       </ArkaniHeading>

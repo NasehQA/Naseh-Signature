@@ -4,6 +4,13 @@ import { Link } from 'react-router';
 import { SUPPORT_EMAIL } from '@documenso/lib/constants/app';
 import { Button } from '@documenso/ui/primitives/button';
 
+/**
+ * The electronic signature disclosure signers consent to.
+ *
+ * Arkani Sign (20 Dec 2026): the service is named as Arkani Sign instead of Documenso, which
+ * does not provide this deployment. The rest of the text is upstream's, unchanged.
+ * NEEDS LAWYER REVIEW BEFORE PRODUCTION: this is consent text written for US law (E-Sign Act).
+ */
 export default function SignatureDisclosure() {
   return (
     <div>
@@ -17,7 +24,7 @@ export default function SignatureDisclosure() {
         </h2>
         <p>
           <Trans>
-            Thank you for using Documenso to perform your electronic document signing. The purpose
+            Thank you for using Arkani Sign to perform your electronic document signing. The purpose
             of this disclosure is to inform you about the process, legality, and your rights
             regarding the use of electronic signatures on our platform. By opting to use an
             electronic signature, you are agreeing to the terms and conditions outlined below.
@@ -135,10 +142,10 @@ export default function SignatureDisclosure() {
         </h2>
         <p>
           <Trans>
-            By proceeding to use the electronic signature service provided by Documenso, you affirm
-            that you have read and understood this disclosure. You agree to all terms and conditions
-            related to the use of electronic signatures and electronic transactions as outlined
-            herein.
+            By proceeding to use the electronic signature service provided by Arkani Sign, you
+            affirm that you have read and understood this disclosure. You agree to all terms and
+            conditions related to the use of electronic signatures and electronic transactions as
+            outlined herein.
           </Trans>
         </p>
 

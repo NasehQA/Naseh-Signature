@@ -98,6 +98,13 @@ ENV NEXT_PRIVATE_TELEMETRY_KEY="$NEXT_PRIVATE_TELEMETRY_KEY"
 ARG NEXT_PRIVATE_TELEMETRY_HOST=""
 ENV NEXT_PRIVATE_TELEMETRY_HOST="$NEXT_PRIVATE_TELEMETRY_HOST"
 
+# Arkani Sign: the git commit this image is built from. The Open source page links to the
+# source of exactly this commit (AGPL-3.0 §13). Pass it with
+# --build-arg ARKANI_SOURCE_COMMIT="$(git rev-parse HEAD)"; when empty, the page links to the
+# repository instead.
+ARG ARKANI_SOURCE_COMMIT=""
+ENV ARKANI_SOURCE_COMMIT="$ARKANI_SOURCE_COMMIT"
+
 # Don't run production as root
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nodejs

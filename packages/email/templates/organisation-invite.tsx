@@ -32,7 +32,7 @@ export const OrganisationInviteEmailTemplate = ({
   const previewText = msg`Accept invitation to join an organisation on Arkani Sign`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <ArkaniHeading>
         <Trans>Join {organisationName} on Arkani Sign</Trans>
       </ArkaniHeading>

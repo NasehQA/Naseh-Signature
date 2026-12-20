@@ -19,6 +19,11 @@ declare namespace NodeJS {
 
     NEXT_PRIVATE_LOGGER_FILE_PATH?: string;
 
+    /** Arkani Sign: the git commit of the running build, for the Open source page. */
+    ARKANI_SOURCE_COMMIT?: string;
+    /** Set by Railway on its builds; the Open source page's fallback commit. */
+    RAILWAY_GIT_COMMIT_SHA?: string;
+
     NEXT_PRIVATE_STRIPE_API_KEY: string;
     NEXT_PRIVATE_STRIPE_WEBHOOK_SECRET: string;
 

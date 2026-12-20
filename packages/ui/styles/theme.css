@@ -5,47 +5,55 @@
 @layer base {
   :root,
   .dark-mode-disabled {
-    --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    /*
+     * Arkani Sign colours (20 Dec 2026): Documenso's variables carry Arkani's Ink tokens
+     * (Kiyan src/app/globals.css, light Ink block). Values are "H S% L%"; the hex beside
+     * each is the Ink token it comes from.
+     */
+    --background: 60 11.1% 98.2%; /* #fbfbfa bg/ground */
+    --foreground: 0 0% 3.9%; /* #0a0a0a text/primary */
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 60 3.7% 94.7%; /* #f2f2f1 bg/pill */
+    --muted-foreground: 0 0% 45.1%; /* #737373 text/tertiary */
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 0 0% 3.9%;
 
-    --card: 0 0% 100%;
-    --card-border: 214.3 31.8% 91.4%;
-    --card-border-tint: 112 205 159;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%; /* #ffffff bg/container */
+    --card-border: 0 0% 92.2%; /* #ebebeb line/outline */
+    --card-border-tint: 185 133 98; /* #b98562 clay (RGB triplet) */
+    --card-foreground: 0 0% 3.9%;
 
-    --field-card: 95 74% 90%;
-    --field-card-border: 95.08 71.08% 67.45%;
-    --field-card-foreground: 222.2 47.4% 11.2%;
+    --field-card: 28.7 48.9% 90.8%; /* #f3e7dc brand tint */
+    --field-card-border: 20 48.1% 35.5%; /* #864c2f sienna */
+    --field-card-foreground: 0 0% 3.9%;
 
     --widget: 0 0% 97%;
     --widget-foreground: 0 0% 95%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 0 0% 92.2%; /* #ebebeb line/outline (8% black on white) */
+    --input: 0 0% 90.2%; /* #e6e6e6 line/control (10% black on white) */
 
-    --primary: 95.08 71.08% 67.45%;
-    --primary-foreground: 95.08 71.08% 10%;
+    --primary: 25.5 45.2% 14.3%; /* #352214 espresso, the main button */
+    --primary-foreground: 32.7 57.9% 96.3%; /* #fbf6f0 cream, 14.1:1 on espresso */
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 0 0% 96.1%; /* #f5f5f5 bg/row-hover */
+    --secondary-foreground: 0 0% 3.9%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 0 0% 96.1%; /* #f5f5f5 bg/row-hover (4% black on white) */
+    --accent-foreground: 0 0% 3.9%;
 
-    --destructive: 0 100% 50%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 5.6 63.4% 46.1%; /* #c0392b text/danger */
+    --destructive-foreground: 0 0% 100%;
 
-    --ring: 95.08 71.08% 67.45%;
+    --ring: 22.1 38% 44.9%; /* #9e6747 apricot focus ring */
 
     --radius: 0.5rem;
 
-    --warning: 54 96% 45%;
+    --warning: 31.8 82.2% 39.6%; /* #b86a12 text/warning */
+
+    /* Status green (done / everyone has signed) stays green: #18834a. */
+    --success: 148 69% 30.4%;
 
     --gold: 47.9 95.8% 53.1%;
 
@@ -82,18 +90,18 @@
     --new-white-800: 0, 0%, 90%;
     --new-white-900: 0, 0%, 100%;
 
-    /* Primary - Green */
-    --new-primary-50: 98, 73%, 97%;
-    --new-primary-100: 95, 73%, 94%;
-    --new-primary-200: 94, 70%, 87%;
-    --new-primary-300: 95, 71%, 81%;
-    --new-primary-400: 95, 71%, 74%;
-    --new-primary-500: 95, 71%, 67%;
-    --new-primary-600: 95, 71%, 54%;
-    --new-primary-700: 95, 71%, 41%;
-    --new-primary-800: 95, 71%, 27%;
-    --new-primary-900: 95, 72%, 14%;
-    --new-primary-950: 95, 72%, 7%;
+    /* Primary - Arkani espresso scale (was Documenso green) */
+    --new-primary-50: 32.7, 57.9%, 96.3%; /* #fbf6f0 cream */
+    --new-primary-100: 28.7, 48.9%, 90.8%; /* #f3e7dc brand tint */
+    --new-primary-200: 29.3, 43.4%, 80.6%; /* #e3cdb8 sand */
+    --new-primary-300: 26.3, 40.5%, 69%; /* #d0ac90 sign-off start */
+    --new-primary-400: 24.1, 38.3%, 55.5%; /* #b98562 clay */
+    --new-primary-500: 22.1, 38%, 44.9%; /* #9e6747 apricot */
+    --new-primary-600: 20, 48.1%, 35.5%; /* #864c2f sienna */
+    --new-primary-700: 19.7, 48.6%, 28.2%; /* #6b3c25 */
+    --new-primary-800: 21.7, 46.5%, 19.8%; /* #4a2c1b */
+    --new-primary-900: 25.5, 45.2%, 14.3%; /* #352214 espresso */
+    --new-primary-950: 24.5, 47.8%, 9%; /* #22150c */
 
     /* Secondary - Info */
     --new-info-50: 210, 54%, 95%;
@@ -140,45 +148,52 @@
   }
 
   .dark:not(.dark-mode-disabled) {
-    --background: 0 0% 14.9%;
-    --foreground: 0 0% 97%;
+    /* Arkani Sign dark colours, from the dark Ink block in Kiyan's globals.css. */
+    --background: 0 0% 5.1%; /* #0d0d0d bg/ground */
+    --foreground: 60 4.8% 95.9%; /* #f5f5f4 text/primary */
 
-    --muted: 0 0% 23.4%;
-    --muted-foreground: 0 0% 85%;
+    --muted: 240 2.6% 15.3%; /* #262628 bg/pill */
+    --muted-foreground: 60 1.7% 53.3%; /* #8a8a86 text/tertiary, 4.8:1 on the card */
 
-    --popover: 0 0% 14.9%;
-    --popover-foreground: 0 0% 90%;
+    --popover: 240 3.2% 12.2%; /* #1e1e20 */
+    --popover-foreground: 60 4.8% 95.9%;
 
-    --card: 0 0% 14.9%;
-    --card-border: 0 0% 27.9%;
-    --card-border-tint: 112 205 159;
-    --card-foreground: 0 0% 95%;
+    --card: 240 3.2% 12.2%; /* #1e1e20 bg/container */
+    --card-border: 240 0.9% 21%; /* #353536 (10% white on the card) */
+    --card-border-tint: 198 156 125; /* #c69c7d clay on the dark page */
+    --card-foreground: 60 4.8% 95.9%;
 
-    --widget: 0 0% 14.9%;
-    --widget-foreground: 0 0% 18%;
+    --field-card: 23.1 28.9% 17.6%; /* #3a2a20 dark brand tint */
+    --field-card-border: 25.5 39% 63.3%; /* #c69c7d clay */
+    --field-card-foreground: 60 4.8% 95.9%;
 
-    --border: 0 0% 27.9%;
-    --input: 0 0% 27.9%;
+    --widget: 240 3.2% 12.2%;
+    --widget-foreground: 240 2.6% 15.3%;
+
+    --border: 240 0.9% 21%; /* #353536 line/outline */
+    --input: 240 1.7% 22.7%; /* #39393b line/control */
 
     --field-border: 214.3 31.8% 91.4%;
 
-    --primary: 95.08 71.08% 67.45%;
-    --primary-foreground: 95.08 71.08% 10%;
+    --primary: 24.5 44.9% 19.2%; /* #472d1b lighter espresso for the dark page */
+    --primary-foreground: 32.7 57.9% 96.3%; /* #fbf6f0 cream, 11.8:1 */
 
-    --secondary: 0 0% 23.4%;
-    --secondary-foreground: 95.08 71.08% 67.45%;
+    --secondary: 240 2.6% 15.3%;
+    --secondary-foreground: 60 4.8% 95.9%;
 
-    --accent: 0 0% 27.9%;
-    --accent-foreground: 95.08 71.08% 67.45%;
+    --accent: 240 2.3% 16.9%; /* #2a2a2c row hover */
+    --accent-foreground: 60 4.8% 95.9%;
 
-    --destructive: 0 87% 62%;
-    --destructive-foreground: 0 87% 19%;
+    --destructive: 358.1 75.1% 59%; /* #e5484d text/danger (dark) */
+    --destructive-foreground: 0 0% 100%;
 
-    --ring: 95.08 71.08% 67.45%;
+    --ring: 25.5 39% 63.3%; /* #c69c7d clay focus on the dark page */
 
     --radius: 0.5rem;
 
-    --warning: 54 96% 45%;
+    --warning: 35.2 70.8% 58.4%; /* #e0a24a text/warning (dark) */
+
+    --success: 144.9 52.3% 53.9%; /* #4cc77f text/success (dark) */
 
     --gold: 47.9 95.8% 53.1%;
   }

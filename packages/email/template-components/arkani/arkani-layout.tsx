@@ -30,8 +30,6 @@ export type ArkaniEmailLayoutProps = {
   /** The hidden line inbox lists show after the subject. */
   preview: string;
   assetBaseUrl: string;
-  /** Document emails carry Documenso's "sent using Documenso" attribution (AGPL). */
-  isDocument?: boolean;
   children: ReactNode;
 };
 
@@ -41,18 +39,15 @@ export const arkaniAssetUrl = (assetBaseUrl: string, path: string) =>
 /**
  * The Arkani email frame (Drew's pack, 6 Dec 2026): the sky backdrop, the white card with
  * the Arkani header picture, the body, the sign-off, the "Questions?" line, then the
- * company line, Documenso's attribution and the THEQA badge under the card.
+ * company line and the THEQA badge under the card. The upstream "sent using Documenso"
+ * line was removed on 20 Dec 2026: it is a marketing line, not a legal notice; the
+ * Documenso credit and the AGPL source offer live on the app's Open source page.
  *
  * The header picture carries the Arkani logo, so it is every email's logo. An issuing
  * company's own logo (per-document `companyLogoUrl`, or the team's branding logo) sits
  * above the heading, beside it, never instead of it.
  */
-export const ArkaniEmailLayout = ({
-  preview,
-  assetBaseUrl,
-  isDocument = true,
-  children,
-}: ArkaniEmailLayoutProps) => {
+export const ArkaniEmailLayout = ({ preview, assetBaseUrl, children }: ArkaniEmailLayoutProps) => {
   const branding = useBranding();
   const asset = (path: string) => arkaniAssetUrl(assetBaseUrl, path);
 
@@ -63,8 +58,6 @@ export const ArkaniEmailLayout = ({
     branding.brandingEnabled && branding.brandingCompanyDetails
       ? branding.brandingCompanyDetails.split('\n').filter((line) => line.trim() !== '')
       : [];
-
-  const showDocumensoAttribution = isDocument && !branding.brandingHidePoweredBy;
 
   return (
     <Html lang="en">
@@ -126,18 +119,6 @@ export const ArkaniEmailLayout = ({
                 </table>
 
                 <p style={footerStyle}>
-                  {showDocumensoAttribution && (
-                    <>
-                      <Trans>
-                        This document was sent using{' '}
-                        <a href="https://documen.so/mail-footer" style={footerLinkStyle}>
-                          Documenso
-                        </a>
-                        .
-                      </Trans>
-                      <br />
-                    </>
-                  )}
                   {companyDetails.map((line, idx) => (
                     <span key={`company-${idx}`}>
                       {line}

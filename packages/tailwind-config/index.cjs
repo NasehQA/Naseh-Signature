@@ -37,6 +37,9 @@ module.exports = {
         warning: {
           DEFAULT: 'hsl(var(--warning))',
         },
+        success: {
+          DEFAULT: 'hsl(var(--success))',
+        },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
@@ -66,19 +69,21 @@ module.exports = {
           DEFAULT: 'hsl(var(--widget))',
           foreground: 'hsl(var(--widget-foreground))',
         },
+        // Arkani espresso scale (was Documenso green); the name stays so the existing
+        // `*-documenso-*` classes pick up the new colours without touching them.
         documenso: {
-          DEFAULT: '#A2E771',
-          50: '#FFFFFF',
-          100: '#FDFFFD',
-          200: '#E7F9DA',
-          300: '#D0F3B7',
-          400: '#B9ED94',
-          500: '#A2E771',
-          600: '#83DF41',
-          700: '#66C622',
-          800: '#4D9619',
-          900: '#356611',
-          950: '#284E0D',
+          DEFAULT: '#352214',
+          50: '#FBF6F0',
+          100: '#F3E7DC',
+          200: '#E3CDB8',
+          300: '#D0AC90',
+          400: '#B98562',
+          500: '#9E6747',
+          600: '#864C2F',
+          700: '#6B3C25',
+          800: '#4A2C1B',
+          900: '#352214',
+          950: '#22150C',
         },
         dawn: {
           DEFAULT: '#aaa89f',

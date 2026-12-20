@@ -21,6 +21,7 @@ import { DocumentSigningAuthProvider } from '~/components/general/document-signi
 import { DocumentSigningPageViewV2 } from '~/components/general/document-signing/document-signing-page-view-v2';
 import { DocumentSigningProvider } from '~/components/general/document-signing/document-signing-provider';
 import { EnvelopeSigningProvider } from '~/components/general/document-signing/envelope-signing-provider';
+import { OpenSourceFooter } from '~/components/general/open-source-link';
 import { superLoaderJson, useSuperLoaderData } from '~/utils/super-json-loader';
 
 import type { Route } from './+types/_index';
@@ -167,7 +168,12 @@ const DirectSigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV
 
   // Should not be possible for directLink to be null.
   if (!data.isAccessAuthValid) {
-    return <DirectTemplateAuthPageView />;
+    return (
+      <>
+        <DirectTemplateAuthPageView />
+        <OpenSourceFooter />
+      </>
+    );
   }
 
   const { template, directTemplateRecipient } = data;
@@ -198,7 +204,7 @@ const DirectSigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV
               {template.title}
             </h1>
 
-            <div className="text-muted-foreground mb-8 mt-2.5 flex items-center gap-x-2">
+            <div className="mb-8 mt-2.5 flex items-center gap-x-2 text-muted-foreground">
               <UsersIcon className="h-4 w-4" />
               <p className="text-muted-foreground/80">
                 <Plural value={template.recipients.length} one="# recipient" other="# recipients" />
@@ -211,6 +217,8 @@ const DirectSigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV
               template={template}
             />
           </div>
+
+          <OpenSourceFooter />
         </>
       </DocumentSigningAuthProvider>
     </DocumentSigningProvider>
@@ -223,7 +231,12 @@ const DirectSigningPageV2 = ({ data }: { data: Awaited<ReturnType<typeof handleV
   const user = sessionData?.user;
 
   if (!data.isDocumentAccessValid) {
-    return <DocumentSigningAuthPageView email={''} emailHasAccount={true} />;
+    return (
+      <>
+        <DocumentSigningAuthPageView email={''} emailHasAccount={true} />
+        <OpenSourceFooter />
+      </>
+    );
   }
 
   const { envelope, recipient } = data.envelopeForSigning;

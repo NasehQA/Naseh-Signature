@@ -26,7 +26,7 @@ export const AccessAuth2FAEmailTemplate = ({
   const previewText = msg`Your verification code is ${code}`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <TemplateAccessAuth2FA
         documentTitle={documentTitle}
         code={code}

@@ -32,7 +32,7 @@ export const TeamEmailRemovedTemplate = ({
   const previewText = msg`Team email removed for ${teamName} on Arkani Sign`;
 
   return (
-    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl} isDocument={false}>
+    <ArkaniEmailLayout preview={_(previewText)} assetBaseUrl={assetBaseUrl}>
       <ArkaniHeading>
         <Trans>Team email removed</Trans>
       </ArkaniHeading>
