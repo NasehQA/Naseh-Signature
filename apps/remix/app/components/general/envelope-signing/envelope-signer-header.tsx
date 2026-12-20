@@ -59,7 +59,8 @@ export const EnvelopeSignerHeader = () => {
             {envelope.title}
           </h1>
 
-          <Badge>
+          {/* A role tag, not a status: neutral, so green stays for "done". */}
+          <Badge variant="neutral">
             {match(recipient.role)
               .with(RecipientRole.VIEWER, () => <Trans>Viewer</Trans>)
               .with(RecipientRole.SIGNER, () => <Trans>Signer</Trans>)
