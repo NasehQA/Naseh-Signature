@@ -13,15 +13,15 @@ export function meta({ params: { slug } }: Route.MetaArgs) {
   }
 
   return [
-    { title: 'Naseh - Share' },
-    { description: 'I just signed a document securely with Naseh.' },
+    { title: 'Arkani Sign - Share' },
+    { description: 'I just signed a document securely with Arkani.' },
     {
       property: 'og:title',
-      content: 'Signed securely with Naseh',
+      content: 'Signed securely with Arkani',
     },
     {
       property: 'og:description',
-      content: 'I just signed a document securely with Naseh.',
+      content: 'I just signed a document securely with Arkani.',
     },
     {
       property: 'og:type',
@@ -41,7 +41,7 @@ export function meta({ params: { slug } }: Route.MetaArgs) {
     },
     {
       name: 'twitter:description',
-      content: 'I just signed a document securely with Naseh.',
+      content: 'I just signed a document securely with Arkani.',
     },
   ];
 }

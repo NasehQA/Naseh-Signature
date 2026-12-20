@@ -1,9 +1,10 @@
+import { msg } from '@lingui/core/macro';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 
 import { env } from '@documenso/lib/utils/env';
 
-import { Button, Section, Text } from '../components';
-import { TemplateDocumentImage } from './template-document-image';
+import { ArkaniButton, ArkaniHeading, ArkaniText } from './arkani/arkani-blocks';
 
 export interface TemplateResetPasswordProps {
   userName: string;
@@ -11,31 +12,25 @@ export interface TemplateResetPasswordProps {
   assetBaseUrl: string;
 }
 
-export const TemplateResetPassword = ({ assetBaseUrl }: TemplateResetPasswordProps) => {
+export const TemplateResetPassword = (_props: TemplateResetPasswordProps) => {
+  const { _ } = useLingui();
+
   const NEXT_PUBLIC_WEBAPP_URL = env('NEXT_PUBLIC_WEBAPP_URL');
 
   return (
     <>
-      <TemplateDocumentImage className="mt-6" assetBaseUrl={assetBaseUrl} />
+      <ArkaniHeading>
+        <Trans>Password updated!</Trans>
+      </ArkaniHeading>
 
-      <Section className="flex-row items-center justify-center">
-        <Text className="text-primary mx-auto mb-0 max-w-[80%] text-center text-lg font-semibold">
-          <Trans>Password updated!</Trans>
-        </Text>
+      <ArkaniText>
+        <Trans>Your password has been updated.</Trans>
+      </ArkaniText>
 
-        <Text className="my-1 text-center text-base text-slate-400">
-          <Trans>Your password has been updated.</Trans>
-        </Text>
-
-        <Section className="mb-6 mt-8 text-center">
-          <Button
-            className="bg-documenso-500 inline-flex items-center justify-center rounded-lg px-6 py-3 text-center text-sm font-medium text-black no-underline"
-            href={`${NEXT_PUBLIC_WEBAPP_URL ?? 'http://localhost:3000'}/signin`}
-          >
-            <Trans>Sign In</Trans>
-          </Button>
-        </Section>
-      </Section>
+      <ArkaniButton
+        href={`${NEXT_PUBLIC_WEBAPP_URL ?? 'http://localhost:3000'}/signin`}
+        label={_(msg`Sign In`)}
+      />
     </>
   );
 };

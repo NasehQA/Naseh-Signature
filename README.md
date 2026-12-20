@@ -1,6 +1,6 @@
-# Naseh E-Signature
+# Arkani Sign
 
-Self-hosted e-signature service for the Naseh platform.
+Self-hosted e-signature service for the Arkani platform (formerly Naseh).
 
 **This is a fork of [Documenso](https://github.com/documenso/documenso)** (based on **v2.6.1**),
 the open-source DocuSign alternative, licensed under **AGPL-3.0** (see [`LICENSE`](./LICENSE)).
@@ -10,10 +10,15 @@ this repository, as required by AGPL-3.0 §13.
 ## Modifications from upstream
 
 - **Per-document company-logo co-branding** — signing emails (invite + completed) render the
-  signer company's own logo next to Naseh's brand logo, without replacing it or removing the
+  signer company's own logo next to Arkani's brand logo, without replacing it or removing the
   "sent using Documenso" footer. Driven by a new optional `DocumentMeta.companyLogoUrl` (public
   image URL) accepted on the `/envelope/create` API `meta`, injected into the recipient email
   branding context, and rendered inline in the email templates.
+- **Arkani branding and email design** — the app name ("Arkani Sign"), icons and signing-header
+  logo are Arkani's, and every email uses the Arkani email layout
+  (`packages/email/template-components/arkani/`). The Documenso attribution is kept: "Powered by
+  Documenso" on the signing pages, the Documenso mark on the completion certificate, and "This
+  document was sent using Documenso" under document emails.
 
 ---
 

@@ -524,7 +524,7 @@ model DocumentMeta {
 
   /// Optional per-document co-branding logo (public image URL). Rendered next to
   /// the team/organisation brand logo in recipient emails. Set by API callers
-  /// (e.g. Kiyan) to show the signer's own company logo alongside Naseh's.
+  /// (e.g. Kiyan) to show the signer's own company logo alongside Arkani's.
   companyLogoUrl String?
 
   /// Optional issuing-company display name. When set, it replaces the sender's

@@ -1,13 +1,13 @@
 import { NEXT_PUBLIC_WEBAPP_URL } from '@documenso/lib/constants/app';
 
 export const appMetaTags = (title?: string) => {
-  const description = 'Securely review and sign your document with Naseh.';
+  const description = 'Securely review and sign your document with Arkani.';
 
   const ogImage = `${NEXT_PUBLIC_WEBAPP_URL()}/og-image.png`;
 
   return [
     {
-      title: title ? `${title} | Naseh Sign` : 'Naseh Sign',
+      title: title ? `${title} | Arkani Sign` : 'Arkani Sign',
     },
     {
       name: 'description',
@@ -16,11 +16,11 @@ export const appMetaTags = (title?: string) => {
     {
       name: 'keywords',
       content:
-        'Naseh, legal, compliance, contracts, policies, regulatory guidance, e-signature, document signing, Qatar',
+        'Arkani, legal, compliance, contracts, policies, regulatory guidance, e-signature, document signing, Qatar',
     },
     {
       name: 'author',
-      content: 'Naseh',
+      content: 'Arkani',
     },
     {
       name: 'robots',
@@ -28,7 +28,7 @@ export const appMetaTags = (title?: string) => {
     },
     {
       property: 'og:title',
-      content: 'Naseh Sign — Review & sign your document',
+      content: 'Arkani Sign — Review & sign your document',
     },
     {
       property: 'og:description',
@@ -48,7 +48,7 @@ export const appMetaTags = (title?: string) => {
     },
     {
       name: 'twitter:title',
-      content: 'Naseh Sign — Review & sign your document',
+      content: 'Arkani Sign — Review & sign your document',
     },
     {
       name: 'twitter:description',
