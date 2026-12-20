@@ -58,7 +58,8 @@ export default function OpenSourcePage({ loaderData }: Route.ComponentProps) {
             <Trans>
               The complete source code of the version running on this server is public:{' '}
               <a href={sourceUrl} target="_blank" rel="noreferrer">
-                NasehQA/Naseh-Signature at commit <code>{commit.slice(0, 12)}</code>
+                NasehQA/Naseh-Signature at commit{' '}
+                <span className="font-mono">{commit.slice(0, 12)}</span>
               </a>
               .
             </Trans>
