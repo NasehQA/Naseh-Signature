@@ -21,6 +21,7 @@ docker build -f "$SCRIPT_DIR/Dockerfile" \
     --progress=plain \
     --build-arg NEXT_PRIVATE_TELEMETRY_KEY="${NEXT_PRIVATE_TELEMETRY_KEY:-}" \
     --build-arg NEXT_PRIVATE_TELEMETRY_HOST="${NEXT_PRIVATE_TELEMETRY_HOST:-}" \
+    --build-arg ARKANI_SOURCE_COMMIT="$GIT_SHA" \
     -t "documenso-base" \
     "$MONOREPO_ROOT"
 

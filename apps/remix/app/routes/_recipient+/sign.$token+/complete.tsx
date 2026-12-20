@@ -23,9 +23,9 @@ import { Badge } from '@documenso/ui/primitives/badge';
 import { Button } from '@documenso/ui/primitives/button';
 
 import { EnvelopeDownloadDialog } from '~/components/dialogs/envelope-download-dialog';
-import { BrandingLogo } from '~/components/general/branding-logo';
 import { ClaimAccount } from '~/components/general/claim-account';
 import { DocumentSigningAuthPageView } from '~/components/general/document-signing/document-signing-auth-page';
+import { OpenSourceFooter, OpenSourceLink } from '~/components/general/open-source-link';
 
 import type { Route } from './+types/complete';
 
@@ -137,7 +137,12 @@ export default function CompletedSigningPage({ loaderData }: Route.ComponentProp
   const signingStatus = signingStatusData?.status ?? 'PENDING';
 
   if (!isDocumentAccessValid) {
-    return <DocumentSigningAuthPageView email={recipientEmail} />;
+    return (
+      <>
+        <DocumentSigningAuthPageView email={recipientEmail} />
+        <OpenSourceFooter />
+      </>
+    );
   }
 
   return (
@@ -181,7 +186,7 @@ export default function CompletedSigningPage({ loaderData }: Route.ComponentProp
 
           {match({ status: signingStatus, deletedAt: document.deletedAt })
             .with({ status: 'COMPLETED' }, () => (
-              <div className="mt-4 flex items-center text-center text-documenso-700">
+              <div className="mt-4 flex items-center text-center text-success">
                 <CheckCircle2 className="mr-2 h-5 w-5" />
                 <span className="text-sm">
                   <Trans>Everyone has signed</Trans>
@@ -290,16 +295,8 @@ export default function CompletedSigningPage({ loaderData }: Route.ComponentProp
         </div>
       </div>
 
-      {/* Powered-by attribution — pinned to the bottom within 100vh (kept per AGPL). */}
-      <a
-        href="https://documenso.com"
-        target="_blank"
-        rel="noreferrer"
-        className="mt-auto flex items-center pb-4 pt-8 text-xs font-medium text-muted-foreground hover:text-foreground"
-      >
-        <Trans>Powered by</Trans>
-        <BrandingLogo className="ml-2 inline-block h-[14px]" />
-      </a>
+      {/* "Arkani Sign · Open source", pinned to the bottom within 100vh (AGPL §13 source offer). */}
+      <OpenSourceLink className="mt-auto pb-4 pt-8" />
     </div>
   );
 }

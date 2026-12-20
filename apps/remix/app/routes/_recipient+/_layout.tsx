@@ -8,6 +8,7 @@ import { Button } from '@documenso/ui/primitives/button';
 
 import { Header as AuthenticatedHeader } from '~/components/general/app-header';
 import { GenericErrorLayout } from '~/components/general/generic-error-layout';
+import { OpenSourceFooter } from '~/components/general/open-source-link';
 
 import type { Route } from './+types/_layout';
 
@@ -27,6 +28,16 @@ export default function RecipientLayout({ matches }: Route.ComponentProps) {
       match?.id === 'routes/_recipient+/d.$token+/_index',
   );
 
+  // These pages place the "Arkani Sign · Open source" line themselves (in the signing
+  // sidebar, or pinned under the completion card); every other recipient page gets it as
+  // a footer here (AGPL §13 source offer).
+  const pagePlacesOpenSourceLink = matches.some(
+    (match) =>
+      match?.id === 'routes/_recipient+/sign.$token+/_index' ||
+      match?.id === 'routes/_recipient+/sign.$token+/complete' ||
+      match?.id === 'routes/_recipient+/d.$token+/_index',
+  );
+
   return (
     <div className="min-h-screen">
       {!hideHeader && sessionData?.user && <AuthenticatedHeader />}
@@ -38,6 +49,8 @@ export default function RecipientLayout({ matches }: Route.ComponentProps) {
       >
         <Outlet />
       </main>
+
+      {!pagePlacesOpenSourceLink && <OpenSourceFooter />}
     </div>
   );
 }

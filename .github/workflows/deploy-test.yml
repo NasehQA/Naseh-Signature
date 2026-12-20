@@ -42,8 +42,11 @@ jobs:
             git checkout dev
             git reset --hard origin/dev
 
-            # 2. Rebuild the image (same tag the compose references)
-            docker build -f docker/Dockerfile -t naseh-documenso:v2.6.1-naseh .
+            # 2. Rebuild the image (same tag the compose references). The commit is baked in
+            #    so the app's Open source page links to the exact source it runs (AGPL §13).
+            docker build -f docker/Dockerfile \
+              --build-arg ARKANI_SOURCE_COMMIT="$(git rev-parse HEAD)" \
+              -t naseh-documenso:v2.6.1-naseh .
 
             # 3. Recreate the running container with the fresh image
             #    (migration runs on boot via docker/start.sh)

@@ -1,8 +1,12 @@
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 
 import backgroundPattern from '@documenso/assets/images/background-pattern.png';
 
+import { OpenSourceFooter } from '~/components/general/open-source-link';
+
 export default function Layout() {
+  const { pathname } = useLocation();
+
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-12 md:p-12 lg:p-24">
       <div>
@@ -22,6 +26,9 @@ export default function Layout() {
           <Outlet />
         </div>
       </div>
+
+      {/* AGPL §13 source offer; the Open source page itself needs no link to itself. */}
+      {pathname !== '/open-source' && <OpenSourceFooter className="absolute bottom-0 left-0" />}
     </main>
   );
 }
