@@ -17,13 +17,13 @@ import { Separator } from '@documenso/ui/primitives/separator';
 
 import { EnvelopeDownloadDialog } from '~/components/dialogs/envelope-download-dialog';
 import { useEmbedSigningContext } from '~/components/embed/embed-signing-context';
+
 import { DocumentSigningRejectDialog } from '../document-signing/document-signing-reject-dialog';
 import { useRequiredEnvelopeSigningContext } from '../document-signing/envelope-signing-provider';
 import { EnvelopeSignerCompleteDialog } from './envelope-signing-complete-dialog';
 
 export const EnvelopeSignerHeader = () => {
-  const { envelope, recipientFieldsRemaining, recipient } =
-    useRequiredEnvelopeSigningContext();
+  const { envelope, recipientFieldsRemaining, recipient } = useRequiredEnvelopeSigningContext();
 
   const isEmbedSigning = useEmbedSigningContext() !== null;
 
@@ -33,10 +33,15 @@ export const EnvelopeSignerHeader = () => {
       <div className="flex min-w-0 flex-1 items-center space-x-2 md:w-auto md:flex-none">
         {!isEmbedSigning && (
           <Link to="/" className="flex-shrink-0">
-            {/* Always the Naseh brand (white logo) on the signing header — the per-team
-                branding logo is intentionally ignored here so the signing surface stays
-                Naseh-branded. Per-company logos still show in the signing EMAIL. */}
-            <img src="/naseh-dark.png" alt="Naseh" className="h-6 w-auto" />
+            {/* Always the Arkani wordmark on the signing header — the per-team branding
+                logo is intentionally ignored here so the signing surface stays
+                Arkani-branded. Per-company logos still show in the signing EMAIL. */}
+            <img src="/arkani-wordmark.svg" alt="Arkani" className="h-5 w-auto dark:hidden" />
+            <img
+              src="/arkani-wordmark-white.svg"
+              alt="Arkani"
+              className="hidden h-5 w-auto dark:block"
+            />
           </Link>
         )}
 
