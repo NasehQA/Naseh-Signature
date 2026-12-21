@@ -12,7 +12,11 @@ import { getPresignPostUrl } from '@documenso/lib/universal/upload/server-action
 import { prisma } from '@documenso/prisma';
 
 import type { HonoEnv } from '../../router';
-import { handleEnvelopeItemFileRequest } from './files.helpers';
+import {
+  checkEnvelopeVisibilityAccess,
+  handleEnvelopeItemFileRequest,
+  resolveFileUploadUserId,
+} from './files.helpers';
 import {
   type TGetPresignedPostUrlResponse,
   ZGetEnvelopeItemFileDownloadRequestParamsSchema,
@@ -22,6 +26,7 @@ import {
   ZGetEnvelopeItemFileTokenRequestParamsSchema,
   ZGetPresignedPostUrlRequestSchema,
   ZUploadPdfRequestSchema,
+  isAllowedUploadContentType,
 } from './files.types';
 
 export const filesRoute = new Hono<HonoEnv>()
@@ -31,6 +36,12 @@ export const filesRoute = new Hono<HonoEnv>()
    */
   .post('/upload-pdf', sValidator('form', ZUploadPdfRequestSchema), async (c) => {
     try {
+      const userId = await resolveFileUploadUserId(c);
+
+      if (!userId) {
+        return c.json({ error: 'Unauthorized' }, 401);
+      }
+
       const { file } = c.req.valid('form');
 
       if (!file) {
@@ -55,10 +66,20 @@ export const filesRoute = new Hono<HonoEnv>()
     }
   })
   .post('/presigned-post-url', sValidator('json', ZGetPresignedPostUrlRequestSchema), async (c) => {
+    const userId = await resolveFileUploadUserId(c);
+
+    if (!userId) {
+      return c.json({ error: 'Unauthorized' }, 401);
+    }
+
     const { fileName, contentType } = c.req.valid('json');
 
+    if (!isAllowedUploadContentType(contentType)) {
+      return c.json({ error: 'Unsupported content type' }, 400);
+    }
+
     try {
-      const { key, url } = await getPresignPostUrl(fileName, contentType);
+      const { key, url } = await getPresignPostUrl(fileName, contentType, userId);
 
       return c.json({ key, url } satisfies TGetPresignedPostUrlResponse);
     } catch (err) {
@@ -133,6 +154,16 @@ export const filesRoute = new Hono<HonoEnv>()
         );
       }
 
+      const hasVisibilityAccess = await checkEnvelopeVisibilityAccess({
+        envelopeId: envelope.id,
+        userId,
+        teamId: envelope.teamId,
+      });
+
+      if (!hasVisibilityAccess) {
+        return c.json({ error: 'Envelope not found' }, 404);
+      }
+
       if (!envelopeItem.documentData) {
         return c.json({ error: 'Document data not found' }, 404);
       }
@@ -199,6 +230,16 @@ export const filesRoute = new Hono<HonoEnv>()
           { error: 'User does not have access to the team that this envelope is associated with' },
           403,
         );
+      }
+
+      const hasVisibilityAccess = await checkEnvelopeVisibilityAccess({
+        envelopeId: envelope.id,
+        userId: session.user.id,
+        teamId: envelope.teamId,
+      });
+
+      if (!hasVisibilityAccess) {
+        return c.json({ error: 'Envelope not found' }, 404);
       }
 
       if (!envelopeItem.documentData) {
