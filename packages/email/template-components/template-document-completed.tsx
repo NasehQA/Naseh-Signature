@@ -1,6 +1,8 @@
+import { msg } from '@lingui/core/macro';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 
-import { Button, Column, Img, Section, Text } from '../components';
+import { ArkaniButton, ArkaniHeading, ArkaniText } from './arkani/arkani-blocks';
 
 export interface TemplateDocumentCompletedProps {
   downloadLink: string;
@@ -12,49 +14,21 @@ export interface TemplateDocumentCompletedProps {
 export const TemplateDocumentCompleted = ({
   downloadLink,
   documentName,
-  assetBaseUrl,
   customBody,
 }: TemplateDocumentCompletedProps) => {
-  const getAssetUrl = (path: string) => {
-    return new URL(path, assetBaseUrl).toString();
-  };
+  const { _ } = useLingui();
 
   return (
     <>
-      <Section className="mt-2">
-        <Section className="mb-4">
-          <Column align="center">
-            <Text className="text-base font-semibold text-[#7AC455]">
-              <Img
-                src={getAssetUrl('/static/completed.png')}
-                className="-mt-0.5 mr-2 inline h-7 w-7 align-middle"
-              />
-              <Trans>Completed</Trans>
-            </Text>
-          </Column>
-        </Section>
+      <ArkaniHeading>
+        {customBody || <Trans>“{documentName}” was signed by all signers</Trans>}
+      </ArkaniHeading>
 
-        <Text className="mb-0 text-center text-lg font-semibold text-[#001639]">
-          {customBody || <Trans>“{documentName}” was signed by all signers</Trans>}
-        </Text>
+      <ArkaniText>
+        <Trans>Continue by downloading the document.</Trans>
+      </ArkaniText>
 
-        <Text className="my-1 text-center text-base text-slate-400">
-          <Trans>Continue by downloading the document.</Trans>
-        </Text>
-
-        <Section className="mb-6 mt-8 text-center">
-          <Button
-            className="rounded-lg border border-solid border-slate-200 px-4 py-2 text-center text-sm font-medium text-black no-underline"
-            href={downloadLink}
-          >
-            <Img
-              src={getAssetUrl('/static/download.png')}
-              className="mb-0.5 mr-2 inline h-5 w-5 align-middle"
-            />
-            <Trans>Download</Trans>
-          </Button>
-        </Section>
-      </Section>
+      <ArkaniButton href={downloadLink} label={_(msg`Download`)} />
     </>
   );
 };

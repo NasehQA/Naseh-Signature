@@ -35,6 +35,7 @@ import { DocumentSigningPageViewV1 } from '~/components/general/document-signing
 import { DocumentSigningPageViewV2 } from '~/components/general/document-signing/document-signing-page-view-v2';
 import { DocumentSigningProvider } from '~/components/general/document-signing/document-signing-provider';
 import { EnvelopeSigningProvider } from '~/components/general/document-signing/envelope-signing-provider';
+import { OpenSourceFooter } from '~/components/general/open-source-link';
 import { superLoaderJson, useSuperLoaderData } from '~/utils/super-json-loader';
 
 import type { Route } from './+types/_index';
@@ -312,10 +313,13 @@ const SigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV1Loade
 
   if (!data.isDocumentAccessValid) {
     return (
-      <DocumentSigningAuthPageView
-        email={data.recipientEmail}
-        emailHasAccount={!!data.recipientHasAccount}
-      />
+      <>
+        <DocumentSigningAuthPageView
+          email={data.recipientEmail}
+          emailHasAccount={!!data.recipientHasAccount}
+        />
+        <OpenSourceFooter />
+      </>
     );
   }
 
@@ -359,24 +363,13 @@ const SigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV1Loade
             <Trans>This document has been cancelled by the owner.</Trans>
           </p>
 
-          {user ? (
+          {user && (
             <Link to="/" className="mt-36 text-documenso-700 hover:text-documenso-600">
               <Trans>Go Back Home</Trans>
             </Link>
-          ) : (
-            <p className="mt-36 text-sm text-muted-foreground/60">
-              <Trans>
-                Want to send slick signing links like this one?{' '}
-                <Link
-                  to="https://documenso.com"
-                  className="text-documenso-700 hover:text-documenso-600"
-                >
-                  Check out Documenso
-                </Link>
-                .
-              </Trans>
-            </p>
           )}
+
+          <OpenSourceFooter className={user ? 'mt-4' : 'mt-36'} />
         </div>
       </div>
     );
@@ -410,6 +403,8 @@ const SigningPageV1 = ({ data }: { data: Awaited<ReturnType<typeof handleV1Loade
               includeSenderDetails={includeSenderDetails}
             />
           </div>
+
+          <OpenSourceFooter />
         </>
       </DocumentSigningAuthProvider>
     </DocumentSigningProvider>
@@ -422,10 +417,13 @@ const SigningPageV2 = ({ data }: { data: Awaited<ReturnType<typeof handleV2Loade
 
   if (!data.isDocumentAccessValid) {
     return (
-      <DocumentSigningAuthPageView
-        email={data.recipientEmail}
-        emailHasAccount={!!data.recipientHasAccount}
-      />
+      <>
+        <DocumentSigningAuthPageView
+          email={data.recipientEmail}
+          emailHasAccount={!!data.recipientHasAccount}
+        />
+        <OpenSourceFooter />
+      </>
     );
   }
 
@@ -459,24 +457,13 @@ const SigningPageV2 = ({ data }: { data: Awaited<ReturnType<typeof handleV2Loade
             <Trans>This document has been cancelled by the owner.</Trans>
           </p>
 
-          {user ? (
+          {user && (
             <Link to="/" className="mt-36 text-documenso-700 hover:text-documenso-600">
               <Trans>Go Back Home</Trans>
             </Link>
-          ) : (
-            <p className="mt-36 text-sm text-muted-foreground/60">
-              <Trans>
-                Want to send slick signing links like this one?{' '}
-                <Link
-                  to="https://documenso.com"
-                  className="text-documenso-700 hover:text-documenso-600"
-                >
-                  Check out Documenso
-                </Link>
-                .
-              </Trans>
-            </p>
           )}
+
+          <OpenSourceFooter className={user ? 'mt-4' : 'mt-36'} />
         </div>
       </div>
     );

@@ -1,6 +1,8 @@
+import { msg } from '@lingui/core/macro';
+import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
 
-import { Button, Heading, Text } from '../components';
+import { ArkaniButton, ArkaniHeading, ArkaniQuote, ArkaniText } from './arkani/arkani-blocks';
 
 export interface TemplateDocumentRejectedProps {
   documentName: string;
@@ -15,34 +17,31 @@ export function TemplateDocumentRejected({
   rejectionReason,
   documentUrl,
 }: TemplateDocumentRejectedProps) {
-  return (
-    <div className="mt-4">
-      <Heading className="mb-4 text-center text-2xl font-semibold text-slate-800">
-        <Trans>Document Rejected</Trans>
-      </Heading>
+  const { _ } = useLingui();
 
-      <Text className="mb-4 text-base">
+  return (
+    <>
+      <ArkaniHeading>
+        <Trans>Document Rejected</Trans>
+      </ArkaniHeading>
+
+      <ArkaniText>
         <Trans>
           {signerName} has rejected the document "{documentName}".
         </Trans>
-      </Text>
+      </ArkaniText>
 
       {rejectionReason && (
-        <Text className="mb-4 text-base text-slate-400">
+        <ArkaniQuote>
           <Trans>Reason for rejection: {rejectionReason}</Trans>
-        </Text>
+        </ArkaniQuote>
       )}
 
-      <Text className="mb-6 text-base">
+      <ArkaniText>
         <Trans>You can view the document and its status by clicking the button below.</Trans>
-      </Text>
+      </ArkaniText>
 
-      <Button
-        href={documentUrl}
-        className="bg-documenso-500 inline-flex items-center justify-center rounded-lg px-6 py-3 text-center text-sm font-medium text-black no-underline"
-      >
-        <Trans>View Document</Trans>
-      </Button>
-    </div>
+      <ArkaniButton href={documentUrl} label={_(msg`View Document`)} />
+    </>
   );
 }

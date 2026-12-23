@@ -1,11 +1,20 @@
+import { msg } from '@lingui/core/macro';
 import { useLingui } from '@lingui/react';
 import { Trans } from '@lingui/react/macro';
-import { OrganisationType, RecipientRole } from '@prisma/client';
+import type { OrganisationType } from '@prisma/client';
+import { RecipientRole } from '@prisma/client';
 import { match } from 'ts-pattern';
 
 import { RECIPIENT_ROLES_DESCRIPTION } from '@documenso/lib/constants/recipient-roles';
 
-import { Button, Section, Text } from '../components';
+import {
+  ArkaniButton,
+  ArkaniCard,
+  ArkaniHeading,
+  ArkaniQuote,
+  ArkaniText,
+} from './arkani/arkani-blocks';
+import { TemplateCustomMessageBody } from './template-custom-message-body';
 
 export interface TemplateDocumentInviteProps {
   inviterName: string;
@@ -18,6 +27,8 @@ export interface TemplateDocumentInviteProps {
   teamName?: string;
   includeSenderDetails?: boolean;
   organisationType?: OrganisationType;
+  /** The sender's own message, quoted above the button. */
+  customBody?: string;
 }
 
 export const TemplateDocumentInvite = ({
@@ -26,57 +37,68 @@ export const TemplateDocumentInvite = ({
   signDocumentLink,
   role,
   selfSigner,
+  customBody,
 }: TemplateDocumentInviteProps) => {
   const { _ } = useLingui();
 
   const { actionVerb } = RECIPIENT_ROLES_DESCRIPTION[role];
+  const action = _(actionVerb).toLowerCase();
+
+  const buttonLabel = match(role)
+    .with(RecipientRole.SIGNER, () => _(msg`View Document to sign`))
+    .with(RecipientRole.VIEWER, () => _(msg`View Document`))
+    .with(RecipientRole.APPROVER, () => _(msg`View Document to approve`))
+    .with(RecipientRole.CC, () => '')
+    .with(RecipientRole.ASSISTANT, () => _(msg`View Document to assist`))
+    .exhaustive();
 
   return (
     <>
-      <Section className="mt-2">
-        <Text className="mx-auto mb-0 max-w-[80%] text-center text-lg font-semibold text-[#001639]">
-          {match({ selfSigner })
-            .with({ selfSigner: true }, () => (
-              <Trans>
-                Please {_(actionVerb).toLowerCase()} your document
-                <br />"{documentName}"
-              </Trans>
-            ))
-            .otherwise(() => (
-              <Trans>
-                {inviterName} has invited you to {_(actionVerb).toLowerCase()}
-                <br />"{documentName}"
-              </Trans>
-            ))}
-        </Text>
+      <ArkaniHeading>
+        {selfSigner ? (
+          <Trans>Please {action} your document</Trans>
+        ) : (
+          <Trans>
+            {inviterName} has invited you to {action}
+          </Trans>
+        )}
+      </ArkaniHeading>
 
-        <Text className="my-1 text-center text-base text-slate-400">
-          {match(role)
-            .with(RecipientRole.SIGNER, () => <Trans>Continue by signing the document.</Trans>)
-            .with(RecipientRole.VIEWER, () => <Trans>Continue by viewing the document.</Trans>)
-            .with(RecipientRole.APPROVER, () => <Trans>Continue by approving the document.</Trans>)
-            .with(RecipientRole.CC, () => '')
-            .with(RecipientRole.ASSISTANT, () => (
-              <Trans>Continue by assisting with the document.</Trans>
-            ))
-            .exhaustive()}
-        </Text>
+      <ArkaniCard>{documentName}</ArkaniCard>
 
-        <Section className="mb-6 mt-8 text-center">
-          <Button
-            className="inline-flex items-center justify-center rounded-lg bg-[#001639] px-6 py-3 text-center text-base font-medium text-white no-underline"
-            href={signDocumentLink}
-          >
-            {match(role)
-              .with(RecipientRole.SIGNER, () => <Trans>View Document to sign</Trans>)
-              .with(RecipientRole.VIEWER, () => <Trans>View Document</Trans>)
-              .with(RecipientRole.APPROVER, () => <Trans>View Document to approve</Trans>)
-              .with(RecipientRole.CC, () => '')
-              .with(RecipientRole.ASSISTANT, () => <Trans>View Document to assist</Trans>)
-              .exhaustive()}
-          </Button>
-        </Section>
-      </Section>
+      {match(role)
+        .with(RecipientRole.SIGNER, () => (
+          <ArkaniText>
+            <Trans>Continue by signing the document.</Trans>
+          </ArkaniText>
+        ))
+        .with(RecipientRole.VIEWER, () => (
+          <ArkaniText>
+            <Trans>Continue by viewing the document.</Trans>
+          </ArkaniText>
+        ))
+        .with(RecipientRole.APPROVER, () => (
+          <ArkaniText>
+            <Trans>Continue by approving the document.</Trans>
+          </ArkaniText>
+        ))
+        .with(RecipientRole.ASSISTANT, () => (
+          <ArkaniText>
+            <Trans>Continue by assisting with the document.</Trans>
+          </ArkaniText>
+        ))
+        .with(RecipientRole.CC, () => null)
+        .exhaustive()}
+
+      {/* Only a message the sender actually wrote; the default "X has invited you to
+          sign …" text would repeat the heading. */}
+      {customBody ? (
+        <ArkaniQuote>
+          <TemplateCustomMessageBody text={customBody} />
+        </ArkaniQuote>
+      ) : null}
+
+      <ArkaniButton href={signDocumentLink} label={buttonLabel} />
     </>
   );
 };

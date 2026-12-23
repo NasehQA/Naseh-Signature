@@ -1,19 +1,43 @@
-# Naseh E-Signature
+# Arkani Sign
 
-Self-hosted e-signature service for the Naseh platform.
+Self-hosted e-signature service for the Arkani platform (formerly Naseh).
 
-**This is a fork of [Documenso](https://github.com/documenso/documenso)** (based on **v2.6.1**),
-the open-source DocuSign alternative, licensed under **AGPL-3.0** (see [`LICENSE`](./LICENSE)).
-Upstream copyright and attribution are retained. The complete modified source is available in
-this repository, as required by AGPL-3.0 §13.
+**This is a modified version of [Documenso](https://github.com/documenso/documenso)** (based on
+**v2.6.1**), the open-source DocuSign alternative, licensed under **AGPL-3.0** (see
+[`LICENSE`](./LICENSE)). Copyright © Documenso, Inc. and contributors; modifications © ARKANI
+HOLDING LLC, 2026. The upstream copyright and licence notices in the source are kept, as are
+`LICENSE`, `packages/ee/LICENSE` and `packages/ee/FEATURES`.
+
+The complete modified source is public in this repository. As AGPL-3.0 §13 requires, the running
+app offers it to every user: an "Arkani Sign · Open source" link on every signing page and in the
+logged-in app opens an Open source page that credits Documenso and links to the source of the exact
+deployed commit (baked into the Docker image as `ARKANI_SOURCE_COMMIT`). Third-party notices,
+including the fonts' SIL Open Font License, are in [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md).
 
 ## Modifications from upstream
 
-- **Per-document company-logo co-branding** — signing emails (invite + completed) render the
-  signer company's own logo next to Naseh's brand logo, without replacing it or removing the
-  "sent using Documenso" footer. Driven by a new optional `DocumentMeta.companyLogoUrl` (public
-  image URL) accepted on the `/envelope/create` API `meta`, injected into the recipient email
+Changed by ARKANI HOLDING LLC between 19 Jul 2026 and 20 Dec 2026:
+
+- **19-21 Jul 2026: per-document company-logo co-branding** — signing emails (invite +
+  completed) render the signer company's own logo and name next to Arkani's brand logo, without
+  replacing it. Driven by new optional `DocumentMeta.companyLogoUrl` (public image URL) and company
+  name fields accepted on the `/envelope/create` API `meta`, injected into the recipient email
   branding context, and rendered inline in the email templates.
+- **21 Jul 2026: test deploys** — `.github/workflows/deploy-test.yml` deploys the `dev` branch to
+  the test server.
+- **23-25 Jul 2026: signing page and email branding** — our logo on the signing page, the share
+  button removed, app icons and page metadata replaced, email templates simplified.
+- **20 Dec 2026: Arkani Sign branding and email design** — the app name ("Arkani Sign"), icons and
+  signing-header logo are Arkani's, and every email uses the Arkani email layout
+  (`packages/email/template-components/arkani/`).
+- **20 Dec 2026: Arkani colours and the open-source page** — the theme colours are Arkani's (the
+  Documenso green scale is now an espresso scale); the app's own logo and the certificate and
+  audit-log mark are Arkani Sign's. The "Powered by Documenso" lines our fork had added to the
+  signing and completion pages (Jul 2026), the "This document was sent using Documenso" email line
+  and the "Check out Documenso" links are replaced by the "Arkani Sign · Open source" link and the
+  Open source page described above, which carries the Documenso credit, the copyright notices,
+  the licence, the no-warranty notice and the source link. The signature disclosure names Arkani
+  Sign as the service provider.
 
 ---
 

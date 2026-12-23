@@ -24,11 +24,11 @@ import { SignFieldSignatureDialog } from '~/components/dialogs/sign-field-signat
 import { SignFieldTextDialog } from '~/components/dialogs/sign-field-text-dialog';
 import { useEmbedSigningContext } from '~/components/embed/embed-signing-context';
 
-import { BrandingLogo } from '../branding-logo';
 import { DocumentSigningAttachmentsPopover } from '../document-signing/document-signing-attachments-popover';
 import { EnvelopeItemSelector } from '../envelope-editor/envelope-file-selector';
 import EnvelopeSignerForm from '../envelope-signing/envelope-signer-form';
 import { EnvelopeSignerHeader } from '../envelope-signing/envelope-signer-header';
+import { OpenSourceLink } from '../open-source-link';
 import { DocumentSigningMobileWidget } from './document-signing-mobile-widget';
 import { DocumentSigningRejectDialog } from './document-signing-reject-dialog';
 import { useRequiredEnvelopeSigningContext } from './envelope-signing-provider';
@@ -57,9 +57,9 @@ export const DocumentSigningPageViewV2 = () => {
     onDocumentRejected,
   } = useEmbedSigningContext() || {};
 
-  // Show attribution on the public signing page always; only an embed that paid
-  // for white-label (hidePoweredBy) may suppress it.
-  const showPoweredBy = !isEmbed || !hidePoweredBy;
+  // The open-source line shows on the public signing page always (AGPL §13 source offer);
+  // only an embed that turned on white-label (hidePoweredBy) may hide it.
+  const showOpenSourceLink = !isEmbed || !hidePoweredBy;
 
   /**
    * The total remaining fields remaining for the current recipient or selected assistant recipient.
@@ -201,19 +201,9 @@ export const DocumentSigningPageViewV2 = () => {
               </div>
             )}
 
-            {/* Desktop attribution — left-aligned at the bottom of the sidebar, always
-                visible within 100vh (kept per AGPL). */}
-            {showPoweredBy && (
-              <a
-                href="https://documenso.com"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-2 flex items-center px-4 text-xs font-medium text-muted-foreground hover:text-foreground"
-              >
-                <Trans>Powered by</Trans>
-                <BrandingLogo className="ml-2 inline-block h-[14px]" />
-              </a>
-            )}
+            {/* Desktop: "Arkani Sign · Open source", left-aligned at the bottom of the
+                sidebar, always visible within 100vh (AGPL §13 source offer). */}
+            {showOpenSourceLink && <OpenSourceLink className="mt-2 flex px-4" />}
           </div>
         </div>
 
@@ -264,18 +254,8 @@ export const DocumentSigningPageViewV2 = () => {
                 <DocumentSigningMobileWidget />
               </div>
 
-              {/* Mobile attribution — left-aligned line under the document (kept per AGPL). */}
-              {showPoweredBy && (
-                <a
-                  href="https://documenso.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mb-4 mt-1 flex items-center px-4 text-xs font-medium text-muted-foreground lg:hidden"
-                >
-                  <Trans>Powered by</Trans>
-                  <BrandingLogo className="ml-2 inline-block h-[14px]" />
-                </a>
-              )}
+              {/* Mobile: the same line, left-aligned under the document (AGPL §13). */}
+              {showOpenSourceLink && <OpenSourceLink className="mb-4 mt-1 flex px-4 lg:hidden" />}
             </div>
           </div>
         </div>
