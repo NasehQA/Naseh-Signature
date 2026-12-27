@@ -4,6 +4,7 @@ import { createTransport } from 'nodemailer';
 import { env } from '@documenso/lib/utils/env';
 import { ResendTransport } from '@documenso/nodemailer-resend';
 
+import { withArkaniMail } from './arkani-mail';
 import { MailChannelsTransport } from './transports/mailchannels';
 
 /**
@@ -104,4 +105,4 @@ const getTransport = (): Transporter => {
   });
 };
 
-export const mailer = getTransport();
+export const mailer = withArkaniMail(getTransport());
