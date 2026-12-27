@@ -25,7 +25,7 @@ export const TemplateAccessAuth2FA = ({
 }: TemplateAccessAuth2FAProps) => {
   return (
     <>
-      <ArkaniHeading>
+      <ArkaniHeading greeting={false}>
         <Trans>Verification Code Required</Trans>
       </ArkaniHeading>
 

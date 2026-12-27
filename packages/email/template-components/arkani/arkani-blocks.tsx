@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { GREETING_NAME } from '../../arkani-greeting';
 import { arkaniAssetUrl } from './arkani-layout';
 import {
   ARKANI_ASSETS,
@@ -23,8 +24,18 @@ import {
 
 type ChildrenProps = { children: ReactNode };
 
-export const ArkaniHeading = ({ children }: ChildrenProps) => (
-  <h1 style={headingStyle}>{children}</h1>
+/**
+ * The heading, then the greeting to the person the email is addressed to, so no template can
+ * forget it. `greeting={false}`: the body greets them itself.
+ */
+export const ArkaniHeading = ({
+  children,
+  greeting = true,
+}: ChildrenProps & { greeting?: boolean }) => (
+  <>
+    <h1 style={headingStyle}>{children}</h1>
+    {greeting ? <p style={paragraphStyle}>{`Hi ${GREETING_NAME},`}</p> : null}
+  </>
 );
 
 export const ArkaniText = ({ children }: ChildrenProps) => <p style={paragraphStyle}>{children}</p>;
